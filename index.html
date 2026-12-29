@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdf7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -776,6 +776,101 @@ dialog[open]{animation:appear .19s ease-out}
 }
 
 </style>
+<style>
+/* The top menu keeps the guide, parent information and profile link.
+   The lower bar is a second, mobile-only navigation landmark. */
+#mobileTabs{display:none}
+@media (max-width:760px), (max-width:960px) and (max-height:540px) and (pointer:coarse){
+  :root{
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --safe-left:env(safe-area-inset-left,0px);
+    --safe-right:env(safe-area-inset-right,0px);
+    --safe-top:env(safe-area-inset-top,0px);
+    --bar-space:var(--tab-height,calc(72px + var(--safe-bottom)));
+  }
+  /* Keep the last row, footer links, anchor targets and focused items in reach. */
+  html.has-tabs{scroll-padding-bottom:calc(var(--bar-space) + 12px)}
+  html.has-tabs body{padding-bottom:var(--bar-space)}
+  html.has-tabs #cartButton{display:none}
+  html.has-tabs #links{
+    max-height:calc(100vh - 116px - var(--safe-top) - var(--bar-space));
+    max-height:max(54px,calc(100dvh - 116px - var(--safe-top) - var(--bar-space)));
+    overscroll-behavior:contain;
+  }
+  html.has-tabs #accountButton .account-label span{display:inline}
+  html.has-tabs .actions{gap:14px}
+  .notice{padding-top:calc(5px + var(--safe-top))}
+  body>header{top:var(--safe-top)}
+  html{scroll-padding-top:calc(5.25rem + var(--safe-top))}
+  #mobileTabs:not([hidden]){
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;
+    gap:2px;position:fixed;inset:auto 0 0;z-index:6;max-height:none;
+    background:var(--paper);color:#424f73;border-top:1px solid #16265f21;
+    border-radius:22px 22px 0 0;box-shadow:0 -5px 24px #1f245714;
+    padding:6px max(6px,var(--safe-right)) calc(5px + var(--safe-bottom)) max(6px,var(--safe-left));
+    overflow:visible;
+  }
+  #mobileTabs>:is(a,button){
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;min-width:0;min-height:59px;gap:3px;padding:2px 0 3px;border:0;
+    border-radius:15px;text-align:center;line-height:1.2;color:inherit;
+    font-weight:800;font-size:clamp(.77rem,3.15vw,.88rem);text-decoration:none
+  }
+  #mobileTabs .tab-glyph{
+    position:relative;display:grid;place-items:center;height:31px;width:min(48px,100%);
+    border-radius:20px;transition:background-color .15s,color .15s
+  }
+  #mobileTabs .icon{width:23px;height:23px;stroke-width:1.9}
+  #mobileTabs [aria-current="location"]{color:var(--bold);font-weight:950}
+  #mobileTabs [aria-current="location"] .tab-glyph{background:var(--blue);color:#fff}
+  #mobileTabs [aria-current="location"] .tab-glyph::after{
+    content:"";position:absolute;right:2px;top:-1px;width:11px;height:11px;background:var(--yellow);
+    clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)
+  }
+  #mobileTabs>:is(a,button):focus-visible{outline:3px solid #6632bd;outline-offset:-2px}
+  #mobileTabs>:is(a,button):active .tab-glyph{background:var(--pink);color:var(--bold)}
+  #tabCount{
+    position:absolute;top:-3px;left:55%;display:grid;place-items:center;min-width:19px;
+    min-height:19px;border-radius:20px;box-shadow:0 0 0 2px var(--paper);
+    background:var(--yellow);color:var(--ink);font-size:.6875rem;line-height:1.1;
+    font-weight:950;font-variant-numeric:tabular-nums;padding:2px 4px;white-space:nowrap
+  }
+  /* Hide immediately during native top-layer presentations, including transitions. */
+  body.checking #mobileTabs,body:has(dialog[open]) #mobileTabs{display:none!important}
+  #bag .bag-heading{padding-top:max(16px,var(--safe-top))}
+  #bag .bag-summary{padding-bottom:calc(14px + var(--safe-bottom))}
+  #product .purchase{padding-bottom:calc(12px + var(--safe-bottom))}
+  footer{padding-bottom:calc(23px + var(--safe-bottom))}
+  html.has-tabs footer{padding-bottom:23px}
+}
+@media (max-height:540px) and (orientation:landscape) and (max-width:960px){
+  html.has-tabs{scroll-padding-top:6px}
+  html.has-tabs body>header{position:relative;top:0}
+  html.has-tabs #links{max-height:max(60px,calc(100dvh - 126px - var(--bar-space)))}
+  #mobileTabs:not([hidden]){padding-top:3px;padding-bottom:calc(3px + var(--safe-bottom));border-radius:14px 14px 0 0}
+  #mobileTabs>:is(a,button){min-height:46px;gap:6px;flex-direction:row;padding:1px 0;font-size:.78rem}
+  #mobileTabs .tab-glyph{width:35px;height:29px}
+  #mobileTabs .icon{width:21px;height:21px}
+  #tabCount{left:44%;font-size:.625rem;min-width:17px;min-height:17px}
+  html.has-tabs .wrap{max-width:calc(100% - var(--safe-left) - var(--safe-right) - 16px)}
+}
+@media (max-width:569px) and (max-height:540px) and (orientation:landscape){
+  #mobileTabs>:is(a,button){flex-direction:column;min-height:52px;gap:1px}
+}
+@media (prefers-reduced-motion:reduce){
+  #mobileTabs .tab-glyph{transition:none}
+}
+@media (forced-colors:active){
+  #mobileTabs [aria-current="location"] .tab-glyph{outline:2px solid Highlight}
+  #mobileTabs [aria-current="location"]{text-decoration:underline}
+  #tabCount{border:1px solid ButtonText}
+}
+@media print{
+  #mobileTabs{display:none!important}
+  html.has-tabs body{padding-bottom:0}
+}
+
+</style>
 <!--
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
@@ -1003,6 +1098,22 @@ About
 <symbol id="external-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="next-icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="enlarge-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="tab-home" viewBox="0 0 24 24">
+  <path d="M3 10.4q0-1.3 1.1-2.2L10 3.5q2-1.6 4 0l5.9 4.7q1.1.9 1.1 2.2v7.3q0 3.3-3.3 3.3h-2.9v-5.2a2.8 2.8 0 0 0-5.6 0V21H6.3Q3 21 3 17.7Z"/>
+</symbol>
+<symbol id="tab-jar" viewBox="0 0 24 24">
+  <path d="M4.1 10.3l.7 7.4c.2 2.5 1.3 3.4 3.6 3.4h7.2c2.3 0 3.4-.9 3.6-3.4l.7-7.4M5 6.3C5.3 4.6 7.4 4 9 4c1.8 0 2.3-2.6 4.2-1.4 2.8 1.9 5.8 1.1 5.8 3.7"/>
+  <path d="M4.7 6.6h14.6a1.9 1.9 0 1 1 0 3.8h-3.2c-1.7 0-.5 2.6-2.6 2.6-2 0-1.2-2.6-3-2.6H4.7a1.9 1.9 0 1 1 0-3.8ZM9 15.9q2.6 3.2 5.5 0"/>
+</symbol>
+<symbol id="tab-stories" viewBox="0 0 24 24">
+  <path d="M4.5 6.5H4A2 2 0 0 0 2 8.7v9.5q0 3.3 3.4 3.3h10"/>
+  <rect x="6" y="2.5" width="15.5" height="15.5" rx="4.4"/>
+  <path d="M12 7.25v6l4.7-3Z" fill="currentColor" stroke-width="1.5"/>
+</symbol>
+<symbol id="tab-about" viewBox="0 0 24 24">
+  <path d="M12 21C9.6 19.3 2 14.2 2 8.7 2 3 8.6 1 12 5.9 15.4 1 22 3 22 8.7 22 14.2 14.4 19.3 12 21Z"/>
+  <path d="M8.4 9.7v.6m7.2-.6v.6M10 13q2 2.2 4 0"/>
+</symbol>
 </defs></svg>
 <div class="notice"><svg aria-hidden="true"><use href="#shine"/></svg><span data-t="notice">Offline demo · Sample prices · No real orders</span><svg aria-hidden="true"><use href="#shine"/></svg></div>
 <header>
@@ -1028,6 +1139,13 @@ About
 </div>
 </div>
 </header>
+<nav id="mobileTabs" aria-label="Store shortcuts" hidden>
+  <a href="#home" aria-current="location"><span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="#tab-home"/></svg></span>Home</a>
+  <a href="#catalogue"><span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="#tab-jar"/></svg></span>Slimes</a>
+  <a href="#stories"><span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="#tab-stories"/></svg></span>Stories</a>
+  <a href="#about"><span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="#tab-about"/></svg></span>About</a>
+  <button type="button" id="tabCart" aria-haspopup="dialog" aria-controls="bag" aria-label="Cart, empty, demo only"><span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="#bag-icon"/></svg><span id="tabCount" hidden aria-hidden="true"></span></span>Cart</button>
+</nav>
 <main id="shop">
 <section class="hero" aria-labelledby="headline">
 <div class="wrap hero-inner">
@@ -1494,7 +1612,9 @@ function openDialog(d){
   const fromMenu = nav.classList.contains('visible') && nav.contains(document.activeElement);
   setMenu(false);
   if(fromMenu)menu.focus({preventScroll:true});
+  const origin=document.activeElement;
   d.showModal();
+  d.dispatchEvent(new CustomEvent('shopdialogopen',{detail:origin}));
   d.scrollTop=0;
   d.querySelector('[data-close]').focus({preventScroll:true});
 }
@@ -1514,6 +1634,7 @@ function closeControl(){
   return '<button class="round-x" data-close aria-label="'+t('close')+'">'+icon('close')+'</button>';
 }
 function goToCollection(){
+  $('#catalogue').dispatchEvent(new Event('collectionfocus'));
   $('#catalogueTitle').focus({preventScroll:true});
   $('#catalogue').scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
 }
@@ -1721,6 +1842,11 @@ const cart = (() => {
   function draw(){
     const order=snapshot();
     $('#bagCount').textContent=String(order.count);
+    // Both cart controls use this same snapshot. Never store a second cart.
+    const badge=$('#tabCount');
+    badge.hidden=order.count===0;
+    badge.textContent=order.count>99?'99+':String(order.count);
+    $('#tabCart').setAttribute('aria-label','Cart, '+(order.count?itemCount(order.count):'empty')+', demo only');
     trigger.setAttribute('aria-label','Demo cart, '+itemCount(order.count));
     $('.bag-lines').innerHTML=order.count ? order.lines.map(lineMarkup).join('') :
       `<div class="bag-empty"><span>${icon('bag')}</span><h3>Your cart is empty</h3><p>Pick a sample to try the demo checkout.</p></div>`;
@@ -1885,7 +2011,7 @@ const checkout = (() => {
     resumeReview=stage==='review' || stage==='pay';
     setPage(false);
     $('#reviewAddress').textContent='';
-    $('#cartButton').focus({preventScroll:true});
+    ($('#mobileTabs').hidden?$('#cartButton'):$('#tabCart')).focus({preventScroll:true});
     cart.open();
   }
   $('[data-back-cart]').addEventListener('click',returnToCart);
@@ -2476,6 +2602,150 @@ const checkout = (() => {
   checkout.addEventListener('checkoutchange',bounce);
   restingPose();
   runIntro();
+})();
+
+</script>
+<script>
+'use strict';
+// Native section links keep browser history and keyboard navigation intact.
+// Cart opens the existing dialog. No duplicate cart or checkout state lives here.
+(() => {
+  const bar=$('#mobileTabs'), root=document.documentElement, checkoutPage=$('#checkout');
+  const small=matchMedia('(max-width: 760px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse)');
+  const links=all('#mobileTabs a'), cartButton=$('#tabCart');
+  const sections=['catalogue','stories','parents','about'].map(id=>document.getElementById(id));
+  // When other product categories are added, the collection tab stays general.
+  if(isMulti)links[1].lastChild.textContent='Shop';
+  // The parent FAQ and the credit make up the information area at the end.
+  const targetFor=id=>id==='parents'?'about':id;
+  let current='home', frame=0, intended='', releaseTimer=0, returnCartFocus=false;
+
+  function choose(id){
+    const next=targetFor(id);
+    if(next===current||!links.some(a=>a.getAttribute('href')==='#'+next))return;
+    current=next;
+    for(const link of links){
+      if(link.getAttribute('href')==='#'+next)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function release(){
+    intended='';
+    clearTimeout(releaseTimer);
+  }
+  function selectDestination(id){
+    if(!small.matches||!checkoutPage.hidden)return;
+    release();
+    intended=targetFor(id);
+    choose(id);
+    // Avoid flashing intermediate tabs while the browser scrolls to an anchor.
+    releaseTimer=setTimeout(release,950);
+  }
+  function followScroll(){
+    frame=0;
+    if(bar.hidden)return;
+    const y=Math.max(0,window.scrollY);
+    const viewport=window.innerHeight;
+    const end=y+viewport>=root.scrollHeight-2;
+    const top=Math.max(0,$('body>header').getBoundingClientRect().bottom);
+    const mark=top+Math.max(0,viewport-top-bar.getBoundingClientRect().height)*.24;
+    let where='home';
+    if(y>1){
+      for(const section of sections){
+        if(section.getBoundingClientRect().top<=mark)where=targetFor(section.id);
+      }
+      // About may be shorter than the remaining viewport.
+      if(end)where='about';
+    }
+    if(intended && intended!==where)return;
+    release();
+    choose(where);
+  }
+  function schedule(){
+    if(!bar.hidden&&!frame)frame=requestAnimationFrame(followScroll);
+  }
+  function measure(){
+    if(bar.hidden)return;
+    const height=Math.ceil(bar.getBoundingClientRect().height);
+    if(height>0)root.style.setProperty('--tab-height',height+'px');
+  }
+  function refresh(){
+    const shop=small.matches && checkoutPage.hidden;
+    root.classList.toggle('has-tabs',shop);
+    // Keep the page's bottom clearance while a dialog is open so it cannot jump.
+    bar.hidden=!shop || !!$('dialog[open]');
+    if(!shop){
+      release();root.style.removeProperty('--tab-height');
+    }else if(!bar.hidden){
+      measure();
+    }
+    if(bar.hidden&&frame){cancelAnimationFrame(frame);frame=0}
+  }
+  function resize(){
+    release();refresh();followScroll();
+  }
+  function readFragment(){
+    if(bar.hidden)return;
+    const hash=window.location.hash.slice(1);
+    if(['home','parents','catalogue','stories','about'].includes(hash))selectDestination(hash);
+    else {release();followScroll()}
+  }
+  function activateLink(e){
+    const anchor=e.target.closest('a[href^="#"]');
+    if(!anchor||bar.hidden||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const dest=anchor.getAttribute('href').slice(1);
+    if(!['home','parents','catalogue','stories','about'].includes(dest))return;
+    selectDestination(dest);
+    if(bar.contains(anchor)){
+      setMenu(false);
+      // Native anchor activation still controls the URL and scroll. Move keyboard
+      // focus to the destination to make the next Tab enter its controls.
+      if(e.detail===0){
+        const focus=dest==='home'?$('.logo'):dest==='catalogue'?$('#catalogueTitle'):document.getElementById(dest);
+        focus.focus({preventScroll:true});
+      }
+    }
+  }
+  cartButton.addEventListener('click',()=>{
+    returnCartFocus=true;
+    cart.open();
+  });
+  for(const dialog of all('dialog')){
+    dialog.addEventListener('shopdialogopen',e=>{
+      if(dialog.id==='bag'&&e.detail===cartButton)returnCartFocus=true;
+      refresh();
+    });
+    dialog.addEventListener('close',()=>{
+      refresh();
+      if(dialog.id!=='bag')return;
+      if(returnCartFocus && !bar.hidden &&
+         (!document.activeElement||document.activeElement===document.body||dialog.contains(document.activeElement))){
+        cartButton.focus({preventScroll:true});
+      }
+      returnCartFocus=false;
+    });
+  }
+  checkoutPage.addEventListener('checkoutchange',refresh);
+  $('#catalogue').addEventListener('collectionfocus',()=>selectDestination('catalogue'));
+  document.addEventListener('click',activateLink);
+  for(const name of ['pointerdown','wheel','touchstart','keydown']){
+    document.addEventListener(name,release,{passive:true,capture:true});
+  }
+  document.addEventListener('focusin',e=>{
+    if(bar.hidden||!e.target.closest('#shop, footer')||!e.target.matches(':focus-visible'))return;
+    const bounds=e.target.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
+    if(bounds.bottom>barTop-4 && bounds.height<barTop-80){
+      e.target.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+  });
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('hashchange',readFragment);
+  window.addEventListener('pageshow',e=>{if(e.persisted)resize()});
+  if(small.addEventListener)small.addEventListener('change',resize);
+  else if(small.addListener)small.addListener(resize);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(bar);
+  refresh();readFragment();
 })();
 
 </script>
