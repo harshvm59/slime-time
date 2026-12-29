@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffdf7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="robots"  content="noindex,nofollow">
 <title>Slime Time | India · Offline store demo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ffafd5'/%3E%3Cpath d='M12 16v2m16-2v2M15 24q5 7 10 0' stroke='%231a348f' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -44,7 +45,7 @@ header>.row{min-height:80px;display:grid;grid-template-columns:1fr auto 1fr}
 .logo svg,.hstar,.star-one,.star-two,.star-three{fill:var(--yellow);stroke:var(--bold)}
 .logo svg{position:absolute;height:22px;width:20px;right:-15px;top:-6px;transform:rotate(16deg)}
 
-nav{gap:clamp(1.5rem,3.4vw,3.2rem)}
+nav{gap:clamp(1.35rem,2.25vw,2.25rem)}
 nav a,nav button{font-weight:850;padding:12px 0;line-height:1.35;font-size:1.055rem;min-height:44px}
 nav :is(a,button):hover,.how:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .actions{justify-self:end;gap:18px}
@@ -132,6 +133,27 @@ summary .icon{color:var(--blue);width:22px;height:22px;stroke-width:1.8}
 summary .icon:last-child{margin-inline-start:auto;transition:transform .15s}
 details[open] summary .icon:last-child{transform:rotate(180deg)}
 details p{margin:0 24px 20px 36px;line-height:1.55}
+/* About Us and the optional, user-initiated Instagram link */
+.instagram-nav{display:flex;align-items:center;justify-content:center;width:44px;padding:0;color:var(--blue);border-radius:50%}
+.instagram-nav .outward,.instagram-nav span{display:none}
+.instagram-nav:hover{background:var(--pink)}
+#about{background:var(--paper)}
+#about:focus-visible{outline-offset:-5px}
+.about-layout,.about-credit,.instagram-link{display:flex;align-items:center}
+.about-layout{justify-content:space-between;gap:30px;padding-block:clamp(44px,5vw,78px)}
+.about-credit{gap:clamp(15px,2vw,30px)}
+.happy-heart{display:block;color:var(--bold);width:clamp(100px,10.2vw,150px);flex:none}
+.about-credit p{margin-top:9px;font-size:clamp(1.16rem,1.6vw,1.55rem);font-weight:850;color:var(--ink)}
+.about-social{max-width:100%;text-align:center}
+.instagram-link{background:var(--blue);color:white;border-radius:28px;padding:17px 24px;gap:16px;text-align:left;line-height:1.35;transition:transform .17s,background .17s}
+.instagram-link>span{min-width:0}
+.instagram-link strong{display:block;font-size:1.12rem;font-weight:900}
+.instagram-link span span{display:block;margin-top:2px;font-size:1rem;font-weight:700}
+.instagram-link>.icon:first-child{width:32px;height:32px;color:var(--yellow);stroke-width:1.9}
+.instagram-link .outward{margin-left:auto;width:20px;height:20px}
+.instagram-link:hover{background:#0b217c}
+.instagram-link:hover strong{text-decoration:underline;text-underline-offset:3px}
+.about-social .fine{margin-top:10px}
 footer{background:var(--blue);color:white;padding:30px 0}
 footer b{font-weight:700;font-size:1.45rem}
 footer a{text-decoration:underline;text-underline-offset:4px;font-weight:800;padding-block:9px}
@@ -194,6 +216,9 @@ dialog[open]{animation:appear .19s ease-out}
 }
 
 /* Responsive layouts. Avoid horizontal scrolling in the texture choices. */
+@media(max-width:1320px){
+  header>.row{display:flex;justify-content:space-between}
+}
 @media(max-width:1199px){
   .wrap{width:90%}
   .filters button{padding-inline:14px}
@@ -205,8 +230,7 @@ dialog[open]{animation:appear .19s ease-out}
   .filters{justify-content:flex-start}
   .section-row h2{font-size:2.05rem}
   .filters button{padding-inline:19px}
-  header>.row{display:flex;justify-content:space-between}
-  nav{gap:24px}.actions{gap:12px}
+  nav{gap:19px}.actions{gap:12px}
   .hero-actions{gap:20px}
   .hero-actions .btn{padding-inline:23px}
 }
@@ -224,18 +248,31 @@ dialog[open]{animation:appear .19s ease-out}
   .parents .parent-layout{grid-template-columns:.86fr 1.4fr;gap:5%}
   .product-main{gap:24px;padding-inline:22px}
 }
+@media(max-width:960px){
+  #mobile{display:grid;place-items:center;min-width:44px;height:44px;margin-right:-7px}
+  #mobile .icon{width:25px;height:25px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:6px 5% 17px;box-shadow:0 16px 22px #14214b18;max-height:calc(100dvh - 80px);overflow:auto}
+  nav.visible{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  nav :is(a,button){display:block;width:100%;padding:14px 0;text-align:left;border-top:1px solid var(--edge)}
+  nav .instagram-nav{display:flex;width:100%;padding:14px 0;justify-content:flex-start;gap:10px;border-radius:0}
+  .instagram-nav .outward,.instagram-nav span{display:block}
+  .instagram-nav .outward{height:16px;width:16px}
+  .instagram-nav:hover{background:transparent}
+}
 @media(max-width:760px){
+  .about-layout{flex-direction:column;gap:24px;padding-block:40px}
+  .about-credit{gap:12px}
+  .happy-heart{width:90px}
+  .about-social{width:min(100%,365px)}
+  .instagram-link{padding:16px 18px;gap:13px;border-radius:23px}
+  .instagram-link strong{font-size:1.04rem}
+
   html{scroll-padding-top:4.3rem}
   .notice{min-height:30px;font-size:.82rem;padding:5px 6px;gap:7px}
   .notice svg{margin:0;width:11px;height:11px;flex-shrink:0}
   header>.row{min-height:66px}
   .logo{font-size:1.45rem}
   .logo svg{height:18px;width:17px;right:-12px;top:-4px}
-  #mobile{display:grid;place-items:center;min-width:44px;height:44px;margin-right:-7px}
-  #mobile .icon{width:25px;height:25px}
-  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:6px 5% 17px;box-shadow:0 16px 22px #14214b18;max-height:calc(100dvh - 80px);overflow:auto}
-  nav.visible{display:flex;flex-direction:column;gap:0;align-items:stretch}
-  nav :is(a,button){display:block;width:100%;padding:14px 0;text-align:left;border-top:1px solid var(--edge)}
   .actions{gap:8px}
   .hero-inner{padding:25px 0 39px;grid-template-areas:"copy" "artwork" "actions";grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:12px;text-align:center}
   h1{font-size:clamp(2.24rem,10.15vw,3.55rem)}
@@ -309,6 +346,11 @@ dialog[open]{animation:appear .19s ease-out}
   .switch button{padding-inline:10px}
 }
 @media(max-width:375px){
+  .instagram-link{gap:10px;padding:14px}
+  .instagram-link>.icon:first-child{width:26px;height:26px}
+  .instagram-link strong{font-size:.98rem}
+  .instagram-link .outward{width:17px;height:17px}
+
   .notice{font-size:.775rem;gap:6px}
   .hero-actions{gap:14px}
   .hero-actions .btn{padding-inline:16px}
@@ -348,7 +390,7 @@ dialog[open]{animation:appear .19s ease-out}
   .mascot:hover img,.mascot:active img,.card:has(h3 button:hover) .art{transform:none}
 }
 @media(forced-colors:active){
-  button,.btn,.stepper{border:1px solid ButtonText}
+  button,.btn,.stepper,.instagram-link{border:1px solid ButtonText}
   button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}
   .art{forced-color-adjust:none}
 }
@@ -836,6 +878,8 @@ About
 <symbol id="info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M12 7v.2M12 11v6"/></symbol>
 <symbol id="down-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="user-icon" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1Z"/></symbol>
+<symbol id="instagram-icon" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor" stroke="none"/></symbol>
+<symbol id="external-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 </defs></svg>
 <div class="notice"><svg aria-hidden="true"><use href="#shine"/></svg><span data-t="notice">Offline demo · Sample prices · No real orders</span><svg aria-hidden="true"><use href="#shine"/></svg></div>
 <header>
@@ -846,6 +890,11 @@ About
   <a href="#catalogue" data-t="navSlime">Slimes</a>
   <button data-guide aria-haspopup="dialog" data-t="guide">Feel guide</button>
   <a href="#parents" data-t="parents">For parents</a>
+  <a href="#about">About Us</a>
+  <a class="instagram-nav" href="https://www.instagram.com/its__slime.time/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Instagram, opens in a new tab" title="Slime Time on Instagram (opens in a new tab)">
+    <svg aria-hidden="true" class="icon"><use href="#instagram-icon"/></svg><span>Instagram</span>
+    <svg aria-hidden="true" class="icon outward"><use href="#external-icon"/></svg>
+  </a>
 </nav>
 <div class="actions">
   <button class="text-link" id="exitCheckout" hidden>Back to shop</button>
@@ -896,6 +945,35 @@ About
   <div><h2 id="parentsTitle" tabindex="-1" data-t="parents">For parents</h2><p data-t="parentsCopy">What to check before choosing a slime.</p></div>
   <div class="notes" id="commonNotes"></div>
  </div>
+</section>
+<section id="about" aria-labelledby="aboutTitle" tabindex="-1">
+  <div class="wrap about-layout">
+    <div class="about-credit">
+      <svg class="happy-heart" viewBox="0 0 132 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-10 65 56)" stroke-width="3.6">
+          <path d="M64 101C53 96 14 67 14 39C14 13 47 4 64 29C80 5 113 12 113 39C113 65 78 94 64 101Z" fill="#ff9dca"/>
+          <path d="M27 37Q29 26 40 25" stroke="white" stroke-width="5"/>
+          <path d="M46 48v5M81 48v5" stroke-width="5"/>
+          <path d="M55 59Q64 72 73 59"/>
+          <path d="M37 60h7M84 60h7" stroke="#ed518c" stroke-width="6"/>
+        </g>
+        <use href="#star" x="96" y="0" width="32" height="36" fill="var(--yellow)"/>
+        <use href="#star" x="9" y="79" width="21" height="23" fill="var(--yellow)"/>
+      </svg>
+      <div>
+        <h2 id="aboutTitle">About Us</h2>
+        <p>Built by Muskan</p>
+      </div>
+    </div>
+    <div class="about-social">
+      <a class="instagram-link" href="https://www.instagram.com/its__slime.time/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-describedby="instagramNote">
+        <svg class="icon" aria-hidden="true"><use href="#instagram-icon"/></svg>
+        <span><strong>Slime Time on Instagram</strong><span>@its__slime.time</span></span>
+        <svg class="icon outward" aria-hidden="true"><use href="#external-icon"/></svg>
+      </a>
+      <p class="fine" id="instagramNote">Opens in a new tab · Internet required</p>
+    </div>
+  </div>
 </section>
 </main>
 <main id="checkout" hidden aria-labelledby="checkoutTitle">
